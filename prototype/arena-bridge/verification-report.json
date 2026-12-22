@@ -1,0 +1,119 @@
+{
+  "suite": "ARENA — AETHER Persistent Connection Bridge v1.0",
+  "executedAt": "2026-12-22T16:26:06.190Z",
+  "environment": {
+    "node": "v20.20.2",
+    "sqliteWal": true,
+    "targetWindowsRoot": "E:\\AETHER",
+    "isolatedSandboxPath": "/home/user/sandbox/prototype/arena-bridge/.isolated-runtime/E_AETHER",
+    "extraDependenciesInstalled": 0,
+    "autostartModified": false,
+    "mainAetherModified": false
+  },
+  "totalTests": 8,
+  "passedTests": 8,
+  "results": [
+    {
+      "id": "T01",
+      "stage": "Stage 5",
+      "title": "Обнаружение агента, Ed25519+AES-256-GCM аутентификация и Heartbeat через MCP",
+      "passed": true,
+      "metrics": {
+        "protocol": "2025-03-26",
+        "status": "CONNECTED",
+        "fingerprint": "B83531A210110C28512A4F55",
+        "heartbeatSeq": 4,
+        "rttMs": 3,
+        "inboundPortsOpened": 0
+      },
+      "ts": "2026-12-22T16:26:00.927Z"
+    },
+    {
+      "id": "T02",
+      "stage": "Stage 5",
+      "title": "Защита от повторного воспроизведения перехваченного пакета (Anti-Replay)",
+      "passed": true,
+      "metrics": {
+        "firstAttemptHttp": 200,
+        "replayedAttemptHttp": 401,
+        "blockedReason": "Обнаружено повторное воспроизведение пакета (replay nonce=ae6be61a)"
+      },
+      "ts": "2026-12-22T16:26:00.934Z"
+    },
+    {
+      "id": "T03",
+      "stage": "Stage 5",
+      "title": "Обнаружение обрыва и автоматическое переподключение с backoff",
+      "passed": true,
+      "metrics": {
+        "statusAfterRecovery": "CONNECTED",
+        "reconnectCount": 1,
+        "heartbeatSeq": 6
+      },
+      "ts": "2026-12-22T16:26:02.537Z"
+    },
+    {
+      "id": "T04",
+      "stage": "Stage 6",
+      "title": "Чтение и запись файла в E:\\AETHER\\workspace с резервной копией .bak и SHA-256",
+      "passed": true,
+      "metrics": {
+        "file": "E:\\AETHER\\workspace\\telemetry_config.json",
+        "v1Sha256": "28f03df94b7957f7",
+        "v2Sha256": "942095bab2101d6a",
+        "backupCreated": "E:\\AETHER\\.arena-backups\\workspace__telemetry_config.json.2026-12-22T16-26-02-927Z.bak",
+        "backupVerifiedMatchV1": true
+      },
+      "ts": "2026-12-22T16:26:03.466Z"
+    },
+    {
+      "id": "T05",
+      "stage": "Stage 6",
+      "title": "Блокировка выхода за пределы разрешённых областей E:\\AETHER",
+      "passed": true,
+      "metrics": {
+        "attemptedPath": "C:\\Windows\\System32\\drivers\\etc\\hosts",
+        "blockedError": "Доступ запрещён политикой: путь «C:\\Windows\\System32\\drivers\\etc\\hosts» вне диска/каталога E:\\AETHER"
+      },
+      "ts": "2026-12-22T16:26:03.742Z"
+    },
+    {
+      "id": "T06",
+      "stage": "Stage 7",
+      "title": "Выполнение разрешённой команды, Git status/diff, идемпотентность opId и запрет автозапуска",
+      "passed": true,
+      "metrics": {
+        "nodeStdout": "v20.20.2",
+        "idempotentPreventedDuplicate": true,
+        "gitStatus": "## master | ?? .arena-backups/ | ?? workspace/",
+        "forbiddenAutostartBlocked": "Команда содержит запрещённую конструкцию (/schtasks/i)"
+      },
+      "ts": "2026-12-22T16:26:04.303Z"
+    },
+    {
+      "id": "T07",
+      "stage": "Stage 9",
+      "title": "Сохранение состояния длительной задачи в SQLite и продолжение с checkpoint после полного перезапуска",
+      "passed": true,
+      "metrics": {
+        "taskId": "TSK-3ACD6D28",
+        "checkpointBeforeCrash": 2,
+        "resumedFromStepAfterRestart": 3,
+        "completedSteps": 5
+      },
+      "ts": "2026-12-22T16:26:06.181Z"
+    },
+    {
+      "id": "T08",
+      "stage": "Stage 9",
+      "title": "Немедленный отзыв доступа пользователем и блокировка последующих команд",
+      "passed": true,
+      "metrics": {
+        "status": "REVOKED",
+        "subsequentCallBlocked": "Доступ к мосту отозван пользователем (REVOKED)",
+        "auditEntriesRecorded": 24
+      },
+      "ts": "2026-12-22T16:26:06.190Z"
+    }
+  ]
+}

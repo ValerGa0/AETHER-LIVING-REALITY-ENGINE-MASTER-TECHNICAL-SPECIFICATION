@@ -1,152 +1,213 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── AETHER · ORGANIC INTELLIGENCE ── */
-  --color-abyss: #040806;
-  --color-panel: #08120d;
-  --color-neon: #00ffa3;
-  --color-neon-soft: #7dffc9;
-  --color-neon-dim: #0e6b4c;
-  --color-silver: #c9d6cf;
-  --color-muted: #67807a;
-  --color-amberx: #ffc24b;
-  --color-danger: #ff5d6c;
-  --color-reco: #59d4ff;
-
-  --font-display: "Unbounded", "IBM Plex Sans", sans-serif;
-  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 }
 
 html,
 body,
 #root {
   height: 100%;
-  background: #040806;
+  margin: 0;
   overflow: hidden;
+  background: #04060c;
+  color-scheme: dark;
 }
 
 body {
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-sans);
 }
 
-::selection {
-  background: rgba(0, 255, 163, 0.28);
-  color: #eafff5;
+button {
+  cursor: pointer;
 }
 
-/* тонкие неоновые скроллбары */
-*::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+select option {
+  background: #0b1020;
 }
-*::-webkit-scrollbar-track {
+
+/* ------------------------------------------------------------ surfaces */
+.glass {
+  background: rgba(9, 13, 25, 0.82);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow:
+    0 18px 50px -22px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.ae-rise {
+  animation: ae-rise 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes ae-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.ae-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+
+/* ------------------------------------------------------------ 3d layers */
+.ae-canvas {
+  display: block;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+.ae-canvas:active {
+  cursor: grabbing;
+}
+.ae-labels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ae-label {
+  --tone: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(5, 8, 18, 0.74);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font: 600 11px/1.35 var(--font-sans);
+  color: #dbe4f5;
+  white-space: nowrap;
+  user-select: none;
+}
+.ae-label--domain {
+  gap: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tone);
+  background: rgba(5, 8, 18, 0.62);
+  border-color: color-mix(in srgb, var(--tone) 34%, transparent);
+}
+.ae-sub {
+  font: 500 9px var(--font-mono);
+  letter-spacing: 0.1em;
+  color: #64748b;
+}
+.ae-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--tone);
+  box-shadow: 0 0 8px var(--tone);
+}
+.ae-tag {
+  font: 600 8.5px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+.ae-tag--state {
+  color: var(--tone);
+  border-color: color-mix(in srgb, var(--tone) 50%, transparent);
+}
+.ae-label--ghost {
+  border: 1px dashed #f07bff;
+  color: #fbd5ff;
+}
+.ae-label--ghost .ae-tag--style {
+  color: #f07bff;
+  border-color: #f07bff;
+}
+.ae-label--added {
+  border-color: #4ade80;
+}
+.ae-label--added .ae-tag--style {
+  color: #4ade80;
+  border-color: #4ade80;
+}
+.ae-label--removed {
+  border: 1px dashed #ff4d6d;
+  color: #fda4af;
+  text-decoration: line-through;
+}
+.ae-label--removed .ae-tag--style {
+  color: #ff4d6d;
+  border-color: #ff4d6d;
+}
+.ae-label--changed {
+  border-color: #ffc53d;
+}
+.ae-label--changed .ae-tag--style {
+  color: #ffc53d;
+  border-color: #ffc53d;
+}
+
+.ae-chip {
+  --tone: #94a3b8;
+  max-width: 270px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(8, 12, 26, 0.9);
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  font: 500 10.5px/1.4 var(--font-mono);
+  color: #e2e8f0;
+}
+
+@media (max-width: 700px) {
+  .ae-label {
+    font-size: 9.5px;
+    padding: 1px 5px;
+  }
+  .ae-label--domain {
+    font-size: 8.5px;
+    padding: 1px 6px;
+    letter-spacing: 0.08em;
+  }
+  .ae-sub,
+  .ae-label .ae-tag {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ timeline slider */
+.ae-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  margin: 0;
+  cursor: ew-resize;
+}
+.ae-range::-webkit-slider-runnable-track {
+  height: 28px;
   background: transparent;
 }
-*::-webkit-scrollbar-thumb {
-  background: rgba(0, 255, 163, 0.18);
+.ae-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 24px;
+  margin-top: 2px;
+  border-radius: 4px;
+  border: 1.5px solid #e2e8f0;
+  background: rgba(226, 232, 240, 0.14);
+  box-shadow: 0 0 12px rgba(125, 211, 252, 0.5);
 }
-*::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 255, 163, 0.4);
-}
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 255, 163, 0.25) transparent;
-}
-
-/* ── панели HUD ── */
-.hud-panel {
-  position: relative;
-  background: linear-gradient(165deg, rgba(10, 20, 15, 0.9), rgba(4, 9, 7, 0.86));
-  border: 1px solid rgba(201, 214, 207, 0.13);
-  box-shadow:
-    0 10px 34px rgba(0, 0, 0, 0.5),
-    inset 0 0 28px rgba(0, 255, 163, 0.035);
-  backdrop-filter: blur(7px);
-  animation: fadeUp 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.hud-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 255, 163, 0.55), transparent);
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-/* ── атмосферные слои поверх 3D ── */
-.scanlines {
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(201, 214, 207, 0.045) 0px,
-    rgba(201, 214, 207, 0.045) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  opacity: 0.4;
-}
-.vignette {
-  background: radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(2, 5, 4, 0.66) 100%);
-}
-.scanbar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -15%;
-  height: 130px;
-  background: linear-gradient(180deg, transparent, rgba(0, 255, 163, 0.055), transparent);
-  animation: scanY 10s linear infinite;
-}
-
-/* ── живые элементы ── */
-.dot-live {
-  animation: pulseDot 2.2s ease-in-out infinite;
-}
-.logo-pulse {
-  animation: pulseDot 2s ease-in-out infinite;
-}
-.log-enter {
-  animation: logIn 0.3s ease both;
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes pulseDot {
-  0%,
-  100% {
-    opacity: 1;
-    box-shadow: 0 0 7px 1px currentColor;
-  }
-  50% {
-    opacity: 0.45;
-    box-shadow: 0 0 1px 0 currentColor;
-  }
-}
-@keyframes logIn {
-  from {
-    opacity: 0;
-    transform: translateX(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-@keyframes scanY {
-  0% {
-    top: -15%;
-  }
-  100% {
-    top: 110%;
-  }
+.ae-range::-moz-range-thumb {
+  width: 11px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1.5px solid #e2e8f0;
+  background: rgba(226, 232, 240, 0.14);
 }

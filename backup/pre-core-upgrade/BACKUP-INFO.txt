@@ -1,0 +1,4 @@
+AETHER-HUD — резервная копия перед апгрейдом AETHER CORE.
+Дата: 2026-12-21 19:49 UTC
+Состав: исходные index.html, package.json, vite.config.ts, tsconfig.json, src/.
+Примечание: security.html в рабочей области не обнаружен (сохранено всё, что существует).

@@ -1,3 +1,2 @@
-﻿runtime/
-.venv/
-memory.sqlite*
+node_modules/
+dist/

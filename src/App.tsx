@@ -1,67 +1,132 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useAether } from './core/useAether';
-import { AetherViewport } from './components/AetherViewport';
-import { TopBar } from './components/TopBar';
-import { ModulesPanel } from './components/ModulesPanel';
-import { InspectorPanel } from './components/InspectorPanel';
-import { JournalPanel } from './components/JournalPanel';
-import { BootOverlay } from './components/BootOverlay';
+import { useEffect } from "react";
+import { useAether } from "./core/store";
+import { RealityView } from "./ui/RealityView";
+import { Dock, MODES, TopBar } from "./ui/Chrome";
+import { Inspector } from "./ui/Inspector";
+import { useArenaBridge } from "./bridge/bridgeStore";
+import { ConnectionPanel } from "./ui/panels/ConnectionPanel";
+import { CreatePanel } from "./ui/panels/CreatePanel";
+import { HelpPanel, ProcessPanel, RegistryPanel } from "./ui/panels/SidePanels";
+import { EvolutionPanel } from "./ui/panels/EvolutionPanel";
+import { ComparePanel, Timeline } from "./ui/Timeline";
+import { CommandPalette, Intro, Narration, StateLegend, Toasts, TracePanel } from "./ui/Overlays";
 
-export default function App() {
-  const snap = useAether();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [booted, setBooted] = useState(false);
+/** The autonomous heartbeat of the Intelligence Engine and ARENA Persistent Connection Bridge. */
+function useSimulation() {
+  useEffect(() => {
+    if (window.location.search.includes("bridge=live")) {
+      void useArenaBridge.getState().probeLocalGateway();
+    }
+    const simId = setInterval(() => useAether.getState().tick(200), 200);
+    const bridgeId = setInterval(() => useArenaBridge.getState().stepBridge(), 650);
+    return () => {
+      clearInterval(simId);
+      clearInterval(bridgeId);
+    };
+  }, []);
+}
 
-  const select = useCallback((id: string | null) => setSelectedId(id), []);
-  const selected = snap.modules.find((m) => m.id === selectedId) ?? null;
-
-  // Esc — сброс выбора и возврат камеры
+function useShortcuts() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedId(null);
+      const s = useAether.getState();
+      if ((e.ctrlKey || e.metaKey) && e.code === "KeyK") {
+        e.preventDefault();
+        useAether.setState({ paletteOpen: !s.paletteOpen });
+        return;
+      }
+      const t = e.target as HTMLElement;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const onButton = t.tagName === "BUTTON";
+      const selected = s.selection?.type === "entity" ? s.selection.id : null;
+      switch (e.code) {
+        case "Escape":
+          if (s.paletteOpen) useAether.setState({ paletteOpen: false });
+          else if (s.openedId) s.setOpened(null);
+          else if (s.traceId) s.setTrace(null);
+          else if (s.selection) s.select(null);
+          else if (s.panel) s.setPanel(null);
+          else if (s.timeView.kind !== "live") s.setTimeView({ kind: "live" });
+          break;
+        case "Enter":
+          if (selected && !onButton) s.setOpened(selected);
+          break;
+        case "KeyF":
+          if (selected) s.focus(selected);
+          break;
+        case "KeyC":
+          s.setPanel(s.panel === "connection" ? null : "connection");
+          break;
+        case "KeyT":
+          if (selected) s.setTrace(s.traceId ? null : selected);
+          break;
+        case "Digit0":
+          s.camera("overview");
+          break;
+        case "Digit1":
+        case "Digit2":
+        case "Digit3":
+        case "Digit4":
+          s.setMode(MODES[Number(e.code.at(-1)) - 1].id);
+          break;
+        case "Space":
+          if (onButton) return;
+          e.preventDefault();
+          useAether.setState({ simSpeed: s.simSpeed ? 0 : 1 });
+          break;
+      }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
+}
+
+const PANELS = {
+  connection: ConnectionPanel,
+  create: CreatePanel,
+  processes: ProcessPanel,
+  evolution: EvolutionPanel,
+  registry: RegistryPanel,
+  help: HelpPanel,
+};
+
+export default function App() {
+  useSimulation();
+  useShortcuts();
+  const panel = useAether((s) => s.panel);
+  const hasSelection = useAether((s) => !!s.selection);
+  const comparing = useAether((s) => s.timeView.kind === "compare");
+  const Left = panel ? PANELS[panel] : null;
 
   return (
-    <div className="fixed inset-0 overflow-hidden bg-abyss font-body text-silver">
-      {/* живая 3D-среда — основная визуальная форма системы */}
-      <AetherViewport selectedId={selectedId} onSelect={select} />
-
-      {/* HUD-контур */}
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col gap-2 p-2.5 sm:p-3">
-        <TopBar snap={snap} />
-
-        <div className="flex min-h-0 flex-1 items-stretch justify-between gap-2">
-          <ModulesPanel snap={snap} selectedId={selectedId} onSelect={select} />
-          <InspectorPanel snap={snap} selected={selected} onSelect={select} onClose={() => select(null)} />
-        </div>
-
-        <JournalPanel snap={snap} />
-      </div>
-
-      {/* подсказка управления средой */}
-      <div className="pointer-events-none absolute bottom-48 left-1/2 z-10 hidden -translate-x-1/2 font-mono text-[8.5px] tracking-[0.26em] text-muted/70 lg:block">
-        ЛКМ — ВЫБОР УЗЛА · КОЛЕСО — МАСШТАБ · ПЕРЕТАСКИВАНИЕ — КАМЕРА · ESC — СБРОС
-      </div>
-
-      {/* рамка и углы HUD */}
-      <div className="pointer-events-none absolute inset-2 z-20 border border-silver/10">
-        <div className="absolute -left-px -top-px h-5 w-5 border-l-2 border-t-2 border-neon/80" />
-        <div className="absolute -right-px -top-px h-5 w-5 border-r-2 border-t-2 border-neon/80" />
-        <div className="absolute -bottom-px -left-px h-5 w-5 border-b-2 border-l-2 border-neon/80" />
-        <div className="absolute -bottom-px -right-px h-5 w-5 border-b-2 border-r-2 border-neon/80" />
-      </div>
-
-      {/* атмосферные слои */}
-      <div className="scanlines pointer-events-none absolute inset-0 z-20" />
-      <div className="vignette pointer-events-none absolute inset-0 z-20" />
-      <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
-        <div className="scanbar" />
-      </div>
-
-      {!booted && <BootOverlay onDone={() => setBooted(true)} />}
-    </div>
+    <main className="relative h-dvh w-screen select-none overflow-hidden bg-[#04060c] font-sans text-slate-200">
+      <RealityView />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#04060c] via-[#04060c]/60 to-transparent" />
+      <TopBar />
+      <Dock />
+      {Left && (
+        <aside
+          className={`absolute bottom-[218px] left-2 right-2 top-[36%] z-20 sm:right-auto sm:w-[376px] lg:bottom-[92px] lg:left-[92px] lg:top-[76px] ${
+            panel === "connection" ? "lg:w-[380px]" : "lg:w-[340px]"
+          }`}
+        >
+          <Left />
+        </aside>
+      )}
+      {(hasSelection || comparing) && (
+        <aside
+          className={`absolute bottom-[218px] left-2 right-2 top-[42%] sm:left-auto sm:w-[360px] lg:bottom-[92px] lg:right-3 lg:top-[76px] lg:w-[370px] ${Left ? "z-[25] max-sm:top-[48%]" : "z-20"}`}
+        >
+          {hasSelection ? <Inspector /> : <ComparePanel />}
+        </aside>
+      )}
+      <TracePanel />
+      <StateLegend />
+      <Timeline />
+      <Narration />
+      <Toasts />
+      <CommandPalette />
+      <Intro />
+    </main>
   );
 }
