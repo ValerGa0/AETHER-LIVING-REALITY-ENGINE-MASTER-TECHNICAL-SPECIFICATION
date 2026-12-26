@@ -1,0 +1,166 @@
+{
+  "measuredAt": "2026-12-24T12:41:21.612Z",
+  "tileZoom": 14,
+  "zooms": {
+    "z14": true,
+    "z15": false,
+    "z16": false,
+    "z17": false
+  },
+  "towns": [
+    {
+      "name": "Фуншал, центр",
+      "x": 7422,
+      "y": 6618,
+      "buildings": 91,
+      "coloured": 59,
+      "heights": "1–55 м, медиана 14 м",
+      "hMax": 55
+    },
+    {
+      "name": "Фуншал, Монте",
+      "x": 7422,
+      "y": 6617,
+      "buildings": 20,
+      "coloured": 7,
+      "heights": "2–22 м, медиана 8 м",
+      "hMax": 22
+    },
+    {
+      "name": "Канису",
+      "x": 7425,
+      "y": 6618,
+      "buildings": 277,
+      "coloured": 263,
+      "heights": "1–37 м, медиана 11 м",
+      "hMax": 37
+    },
+    {
+      "name": "Камара-ди-Лобуш",
+      "x": 7419,
+      "y": 6618,
+      "buildings": 8,
+      "coloured": 3,
+      "heights": "5–20 м, медиана 15 м",
+      "hMax": 20
+    },
+    {
+      "name": "Санта-Круш",
+      "x": 7427,
+      "y": 6616,
+      "buildings": 5,
+      "coloured": 3,
+      "heights": "5–22 м, медиана 11 м",
+      "hMax": 22
+    },
+    {
+      "name": "Машику",
+      "x": 7428,
+      "y": 6614,
+      "buildings": 2,
+      "coloured": 1,
+      "heights": "5–5 м, медиана 5 м",
+      "hMax": 5
+    },
+    {
+      "name": "Понта-ду-Сул",
+      "x": 7413,
+      "y": 6616,
+      "buildings": 2,
+      "coloured": 0,
+      "heights": "4–5 м, медиана 5 м",
+      "hMax": 5
+    },
+    {
+      "name": "Рибейра-Брава",
+      "x": 7415,
+      "y": 6617,
+      "buildings": 4,
+      "coloured": 0,
+      "heights": "4–26 м, медиана 19 м",
+      "hMax": 26
+    },
+    {
+      "name": "Порту-Мониш",
+      "x": 7410,
+      "y": 6606,
+      "buildings": 2,
+      "coloured": 1,
+      "heights": "4–5 м, медиана 5 м",
+      "hMax": 5
+    },
+    {
+      "name": "Сантана",
+      "x": 7423,
+      "y": 6610,
+      "buildings": 4,
+      "coloured": 0,
+      "heights": "4–11 м, медиана 8 м",
+      "hMax": 11
+    },
+    {
+      "name": "Вила-Балейра (Порту-Санту)",
+      "x": 7448,
+      "y": 6596,
+      "buildings": 2,
+      "coloured": 0,
+      "heights": "5–8 м, медиана 8 м",
+      "hMax": 8
+    }
+  ],
+  "totals": {
+    "buildings": 417,
+    "coloured": 337
+  },
+  "sources": [
+    {
+      "id": "openfreemap",
+      "name": "OpenFreeMap, векторные тайлы (данные OpenStreetMap)",
+      "url": "https://openfreemap.org/",
+      "status": "ok",
+      "note": "Контуры, высоты (height / building:levels) и цвет (colour). Слой зданий есть только на z14; z15–z17 пусты: {\"z14\":true,\"z15\":false,\"z16\":false,\"z17\":false}."
+    },
+    {
+      "id": "esri",
+      "name": "Esri World Imagery",
+      "url": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+      "status": "ok",
+      "note": "Реальный снимок используется как текстура крыш и как подложка сцены. Условия Esri, с указанием источника; для коммерческого использования нужна лицензия Esri."
+    },
+    {
+      "id": "irig",
+      "name": "iRIG Madeira, ортофотоплан 10 см (2018–2019)",
+      "url": "https://catalogo-irig.madeira.gov.pt/geonetwork/srv/api/records/bca7e2e5-3ffd-4f80-a7ca-65c358d597c4",
+      "status": "unavailable",
+      "note": "Лицензия CC BY 4.0 подходит, но сервер irig-geoportal.madeira.gov.pt не отвечает (проверено 24.12.2026). Как только заработает, слой можно переключить на официальный ортофотоплан."
+    },
+    {
+      "id": "dgt",
+      "name": "DGT, ортофотокартография",
+      "url": "https://www.dgterritorio.gov.pt/dados-abertos",
+      "status": "unavailable",
+      "note": "Открытые наборы DGT не дали рабочего WMS/WMTS для архипелага по проверенным адресам."
+    },
+    {
+      "id": "cesium-ion",
+      "name": "Cesium ion OSM Buildings",
+      "url": "https://cesium.com/platform/cesium-ion/",
+      "status": "paid",
+      "note": "Требует ключ и учётную запись; без ключа отвечает 401. Не подключено."
+    },
+    {
+      "id": "google",
+      "name": "Google Photorealistic 3D Tiles",
+      "url": "https://developers.google.com/maps/documentation/tile/3d-tiles",
+      "status": "paid",
+      "note": "Требует ключ и тарификацию; без ключа 403. Не подключено."
+    },
+    {
+      "id": "mesh",
+      "name": "Готовые фотограмметрические 3D-меши Мадейры",
+      "url": "https://www.openstreetmap.org/",
+      "status": "unavailable",
+      "note": "Открытых наборов с текстурными мешами зданий архипелага не найдено. Поэтому используется LoD1: контуры и высоты по данным, крыши по снимкам."
+    }
+  ]
+}

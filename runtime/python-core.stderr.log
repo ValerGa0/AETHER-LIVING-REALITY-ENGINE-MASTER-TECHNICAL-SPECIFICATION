@@ -1,0 +1,39 @@
+INFO:     Started server process [28868]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:4180 (Press CTRL+C to quit)
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "E:\AETHER\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 427, in run_asgi
+  File "E:\AETHER\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\fastapi\applications.py", line 1222, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+  File "E:\AETHER\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\routing.py", line 289, in handle
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\routing.py", line 65, in app
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+  File "E:\AETHER\.venv\Lib\site-packages\starlette\routing.py", line 62, in app
+  File "E:\AETHER\.venv\Lib\site-packages\fastapi\applications.py", line 1153, in openapi
+  File "E:\AETHER\.venv\Lib\site-packages\fastapi\applications.py", line 1129, in openapi
+  File "E:\AETHER\.venv\Lib\site-packages\fastapi\openapi\utils.py", line 615, in get_openapi
+  File "E:\AETHER\.venv\Lib\site-packages\fastapi\_compat\v2.py", line 360, in get_definitions
+  File "E:\AETHER\.venv\Lib\site-packages\pydantic\json_schema.py", line 389, in generate_definitions
+  File "E:\AETHER\.venv\Lib\site-packages\pydantic\json_schema.py", line 589, in generate_inner
+  File "E:\AETHER\.venv\Lib\site-packages\pydantic\_internal\_schema_generation_shared.py", line 38, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\pydantic\json_schema.py", line 567, in new_handler_func
+  File "E:\AETHER\.venv\Lib\site-packages\pydantic\main.py", line 933, in __get_pydantic_json_schema__
+  File "E:\AETHER\.venv\Lib\site-packages\pydantic\_internal\_schema_generation_shared.py", line 38, in __call__
+  File "E:\AETHER\.venv\Lib\site-packages\pydantic\json_schema.py", line 522, in handler_func
+  File "E:\AETHER\.venv\Lib\site-packages\pydantic\json_schema.py", line 1771, in model_schema
+  File "E:\AETHER\.venv\Lib\site-packages\pydantic\json_schema.py", line 1787, in _update_class_schema
+ModuleNotFoundError: No module named 'pydantic._internal._dataclasses'

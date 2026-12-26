@@ -9,7 +9,7 @@ import type { Finding } from "../engines/evolution/analyzer";
 import type { Check, Proposal, SimMetrics } from "../engines/evolution/sandbox";
 
 export type DisplayMode = "reality" | "fabric" | "states" | "blueprint";
-export type PanelId = "connection" | "create" | "processes" | "evolution" | "registry" | "help";
+export type PanelId = "connection" | "create" | "processes" | "evolution" | "registry" | "help" | "chat";|export type PanelId = "connection" | "create" | "processes" | "evolution" | "registry" | "help" | "chat";|export type PanelId = "connection" | "create" | "processes" | "evolution" | "registry" | "help" | "chat";|export type PanelId = "connection" | "create" | "processes" | "evolution" | "registry" | "help" | "chat";|export type PanelId = "connection" | "create" | "processes" | "evolution" | "registry" | "help" | "chat";|export type PanelId = "connection" | "create" | "processes" | "evolution" | "registry" | "help" | "chat";
 export type CreateTab = "process" | "module" | "domain" | "agent" | "data" | "tool" | "link";
 export type TimeView = { kind: "live" } | { kind: "past"; seq: number } | { kind: "compare"; a: number; b: number };
 export type Selection = { type: "entity" | "link"; id: string } | null;

@@ -1,0 +1,12 @@
+{
+  "sorted_middleware": [],
+  "middleware": {},
+  "instrumentation": {
+    "files": [
+      "server/edge/chunks/temp_madeira_1a95k44_pwohb._.js",
+      "server/edge/chunks/01d7_next_dist_esm_build_templates_edge-wrapper_0vamli_41_b7c.js"
+    ],
+    "name": "instrumentation"
+  },
+  "functions": {}
+}

@@ -7,6 +7,7 @@ import { useArenaBridge } from "./bridge/bridgeStore";
 import { ConnectionPanel } from "./ui/panels/ConnectionPanel";
 import { CreatePanel } from "./ui/panels/CreatePanel";
 import { HelpPanel, ProcessPanel, RegistryPanel } from "./ui/panels/SidePanels";
+import { ChatPanel } from "./ui/panels/ChatPanel";
 import { EvolutionPanel } from "./ui/panels/EvolutionPanel";
 import { ComparePanel, Timeline } from "./ui/Timeline";
 import { CommandPalette, Intro, Narration, StateLegend, Toasts, TracePanel } from "./ui/Overlays";
@@ -57,6 +58,9 @@ function useShortcuts() {
         case "KeyC":
           s.setPanel(s.panel === "connection" ? null : "connection");
           break;
+        case "KeyA":
+          s.setPanel(s.panel === "chat" ? null : "chat");
+          break;
         case "KeyT":
           if (selected) s.setTrace(s.traceId ? null : selected);
           break;
@@ -88,6 +92,7 @@ const PANELS = {
   evolution: EvolutionPanel,
   registry: RegistryPanel,
   help: HelpPanel,
+  chat: ChatPanel,
 };
 
 export default function App() {

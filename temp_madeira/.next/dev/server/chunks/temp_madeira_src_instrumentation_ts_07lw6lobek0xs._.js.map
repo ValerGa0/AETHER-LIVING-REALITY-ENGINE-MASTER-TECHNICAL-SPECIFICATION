@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///E:/AETHER/temp_madeira/src/instrumentation.ts"],"sourcesContent":["/** Запускается один раз вместе с сервером: готовит базу и планировщик источников. */\nexport async function register() {\n  if (process.env.NEXT_RUNTIME !== \"nodejs\" || process.env.NEXT_PHASE === \"phase-production-build\") return;\n  const { ensureReady } = await import(\"@/lib/connectors/runtime\");\n  ensureReady().catch((e) => console.error(\"[boot]\", e));\n}\n"],"names":["register","process","env","NEXT_PHASE","ensureReady","catch","e","console","error"],"mappings":"AAAA,mFAAmF;;;;AAC5E,eAAeA;IACpB,IAAI,+CAA6B,YAAYC,QAAQC,GAAG,CAACC,UAAU,KAAK,0BAA0B;IAClG,MAAM,EAAEC,WAAW,EAAE,GAAG;IACxBA,cAAcC,KAAK,CAAC,CAACC,IAAMC,QAAQC,KAAK,CAAC,UAAUF;AACrD"}}]
+}
